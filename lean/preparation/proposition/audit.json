@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index one the prime-divisor finset is empty and its natural supremum is zero. Oddness excludes index zero.",
+      "clause": "maximum-exponent",
+      "conclusion": "The value used in the congruence and lower bound is the largest multiplicity of a prime factor.",
+      "definitions": "The prime-divisor finset and its supremum of natural factorization multiplicities compute the displayed maximum.",
+      "dependencies": "This is the Mathlib finite supremum on the support of the natural prime factorization.",
+      "hypotheses": "Positive indices are the source domain. An admissible witness must additionally have maximum exponent greater than one.",
+      "nonvacuity": "For example, nine has maximum exponent two and so passes the strict exponent bound.",
+      "quantifiers": "For each positive index the exponent is evaluated over every prime divisor of that index.",
+      "scope_and_credit": "OEIS A051903 gives the sequence definition and zero base value. Ordowski uses that sequence in his second question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial unit group at index one has exponent one. The maximum exponent condition excludes this index as a witness.",
+      "clause": "carmichael-function",
+      "conclusion": "The resulting positive common exponent is the modulus in Ordowski’s integer congruence.",
+      "definitions": "Mathlib takes the exponent of the group of units in the residue ring modulo the candidate natural number.",
+      "dependencies": "This uses the group exponent of the units of Mathlib’s residue ring. Finiteness holds at each positive index.",
+      "hypotheses": "An odd natural witness is positive, so its residue ring and its unit group are finite.",
+      "nonvacuity": "Modulo nine the unit group has exponent six. This illustrates a well-defined modulus on a candidate passing the first two conditions.",
+      "quantifiers": "The least positive common exponent ranges over all units, corresponding to all integer residues coprime to the index.",
+      "scope_and_credit": "The A002322 cross-reference in OEIS A051903 identifies the Carmichael function used by Ordowski.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is even, and one has maximum exponent zero. Squarefree positive integers likewise fail the strict bound.",
+      "clause": "ordowski-second-question",
+      "conclusion": "The witness and its maximum exponent must have the same residue modulo its Carmichael function value.",
+      "definitions": "The maximum multiplicity and the unit-group exponent in the target are the two functions defined in the source.",
+      "dependencies": "The proposition uses Mathlib oddness and natural modular equality. For this positive modulus, natural residues express the source congruence.",
+      "hypotheses": "The witness is odd and its largest prime-factor exponent is strictly greater than one.",
+      "nonvacuity": "Nine satisfies oddness and has maximum exponent two, so the congruence imposes a further condition.",
+      "quantifiers": "A single natural-number witness must satisfy all three conjuncts. Oddness of a natural number implies positivity.",
+      "scope_and_credit": "This is Thomas Ordowski’s second question dated December 2, 2019. Mishra’s later answer announcement is separate historical evidence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Bases zero and negative integers are included through their residue classes. The witness conditions already exclude index one.",
+      "clause": "equivalent-power-form",
+      "conclusion": "On units, the all-base assertion is equivalent to congruence of the exponents modulo the unit-group exponent. At each prime-power modulus, a base divisible by its prime gives zero at both exponents.",
+      "definitions": "The powered exponents are the index and its maximum prime-factor exponent. The modulus here is the index itself.",
+      "dependencies": "The equivalent form uses prime-power residue decomposition and the defining property of the unit-group exponent.",
+      "hypotheses": "The index is a multiple of every prime power in its factorization. Both the index and its maximum multiplicity are therefore at least every prime-factor multiplicity.",
+      "nonvacuity": "Nine passes the oddness and exponent tests. At base two its two powers have distinct residues modulo nine, illustrating that the power congruence adds a restriction.",
+      "quantifiers": "The alternative retains a single odd positive witness and requires the power congruence for every integer base.",
+      "scope_and_credit": "Ordowski gives this equivalent form in the same source sentence pair. The Lean obligation uses his Carmichael congruence formulation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9982ea0b56643dbc9e1c15b2eebc75c153e0b8941de97d3e08c2fba0d038f902",
+  "repository": "lean4human/L4H-20261210-224839-8F47-OrdowskiMaxPrimeExponentCarmichaelCongruence",
+  "reviewer_operation": "site-review-FZHxLK2CIXH0ZrZz2hO0-9E356K-LF1ForLHA1gtviQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target cover the complete second question in Ordowski’s December 2, 2019 comment. They preserve its positive odd domain, strict maximum-exponent bound, Carmichael modulus, and existential direction. The manuscript also presents the same comment’s equivalent all-base form. The later answer announcement is credited separately.",
+  "source_digest": "f054a44b6571cb087fcdf90246dc885c2891b9b74d846e386923f3555e1b6af9",
+  "target_id": "proposition"
+}
