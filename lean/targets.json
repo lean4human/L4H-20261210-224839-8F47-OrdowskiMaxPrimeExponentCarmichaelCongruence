@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-224839-8F47-OrdowskiMaxPrimeExponentCarmichaelCongruence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is there an odd positive integer $n$ such that $a(n)>1$ and\n\n$$\nn\\equiv a(n)\\pmod{\\lambda(n)}?\n$$\n\nOrdowski also gives an equivalent formulation. Is there an odd positive integer $n$ such that $a(n)>1$ and $b^n\\equiv b^{a(n)}\\pmod n$ for every integer $b$?\n\nIn a later OEIS comment, Ansh Mishra reports that the answer is no and cites joint work with Aryan Senthilkumar. The Lean target states that no such integer exists.",
+          "title": "Ordowski’s question on the maximum prime exponent modulo the Carmichael function",
+          "value": "The question asks whether an odd integer with a repeated prime factor can be congruent to its largest prime factorization exponent modulo the exponent of its group of units. The formal target is the nonexistence claim reported in the later OEIS comment."
+        },
+        "zh": {
+          "statement": "是否存在奇正整数 $n$，使得 $a(n)>1$，并且\n\n$$\nn\\equiv a(n)\\pmod{\\lambda(n)}\\,?\n$$\n\nOrdowski 也给出了等价表述。是否存在奇正整数 $n$，使得 $a(n)>1$，且对每个整数 $b$ 都有 $b^n\\equiv b^{a(n)}\\pmod n$？\n\nAnsh Mishra 在后来补充的 OEIS 评论中报告答案为否，并引用他与 Aryan Senthilkumar 的合著论文。Lean 目标陈述这样的整数不存在。",
+          "title": "Ordowski 关于最大素因子指数模卡迈克尔函数的提问",
+          "value": "此问考察含重复素因子的奇数能否与其素因数分解的最大指数模该数的单位群指数同余。形式化目标是后来 OEIS 评论所报告的不存在命题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Thomas Ordowski"
+        ],
+        "locator": "OEIS A051903, COMMENTS (%C), the second numbered question in Thomas Ordowski’s comment of December 2, 2019.",
+        "path": "README.md",
+        "prior_credit": "Thomas Ordowski posed the question on December 2, 2019. Ansh Mishra reported the negative answer in an OEIS comment dated September 30, 2026 and cited his joint work with Aryan Senthilkumar.",
+        "revision": "5c56f06003e33dd6c5ed0f59ef055c5bc74446c8",
+        "sha256": "16c9f023cac139ae3360f738610069b02e52e9fd2bb4b830ebb3bdfd52c6f55c"
+      },
+      "state": "preparing",
+      "target_digest": "b16cb2bff21dc581f1e90a41a9300ccf3d8cd12a959f9e5a7868ce49a5a74963"
+    }
+  }
 }
