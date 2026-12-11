@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $v_p(n)$ denote the exponent of the prime $p$ in the prime factorization of $n$. The sequence $a(n)$ is defined by\n\n$$\na(n)=\\max_{\\substack{p\\mid n\\\\p\\text{ prime}}}v_p(n),\n$$\n\nwith the empty maximum equal to $0$.",
+      "id": "maximum-exponent",
+      "lean_fragment": "  let a (n : ℕ) : ℕ := n.primeFactors.sup n.factorization",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Carmichael function $\\lambda(n)$ is the exponent of the group of units modulo $n$. Equivalently, it is the least positive integer $k$ such that $u^k\\equiv 1\\pmod n$ for every integer $u$ coprime to $n$.",
+      "id": "carmichael-function",
+      "lean_fragment": "  let carmichael (n : ℕ) : ℕ := Monoid.exponent (Units (ZMod n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there an odd positive integer $n$ such that $a(n)>1$ and\n\n$$\nn\\equiv a(n)\\pmod{\\lambda(n)}?\n$$",
+      "id": "ordowski-second-question",
+      "lean_fragment": "  ∃ n : ℕ, Odd n ∧ 1 < a n ∧ Nat.ModEq (carmichael n) n (a n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Ordowski also gives an equivalent formulation. Is there an odd positive integer $n$ such that $a(n)>1$ and $b^n\\equiv b^{a(n)}\\pmod n$ for every integer $b$?",
+      "id": "equivalent-power-form",
+      "lean_fragment": "  let carmichael (n : ℕ) : ℕ := Monoid.exponent (Units (ZMod n))\n  ∃ n : ℕ, Odd n ∧ 1 < a n ∧ Nat.ModEq (carmichael n) n (a n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f7f1792188de59d944f86cfaa35b5943204f0197",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the existence of such an integer using its prime factorization and the exponent of its group of units modulo that integer.",
+      "credit": "Thomas Ordowski posed the question in the second item of his December 2, 2019 comment on OEIS A051903. Ansh Mishra reported a negative answer on September 30, 2026 and cited his joint work with Aryan Senthilkumar.",
+      "motivation": "Ordowski asks whether an odd positive integer with a repeated prime factor can be congruent to its largest prime factorization exponent modulo its Carmichael function.",
+      "statement": "Is there an odd positive integer $n$ such that $a(n)>1$ and\n\n$$\nn\\equiv a(n)\\pmod{\\lambda(n)}?\n$$\n\nOrdowski also gives an equivalent formulation. Is there an odd positive integer $n$ such that $a(n)>1$ and $b^n\\equiv b^{a(n)}\\pmod n$ for every integer $b$?\n\nIn a later OEIS comment, Ansh Mishra reports that the answer is no and cites joint work with Aryan Senthilkumar. The Lean target asserts the existence asked about in the original question.",
+      "title": "Ordowski’s question on the maximum prime exponent modulo the Carmichael function"
+    },
+    "zh": {
+      "contribution": "Lean 目标陈述此类整数的存在性，用素因数分解定义最大指数，用模该整数的单位群指数定义卡迈克尔函数。",
+      "credit": "Thomas Ordowski 于 2019 年 12 月 2 日在 OEIS A051903 评论中提出第二问。Ansh Mishra 于 2026 年 9 月 30 日报告答案为否，并引用他与 Aryan Senthilkumar 的合著论文。",
+      "motivation": "Ordowski 问是否存在含重复素因子的奇正整数，使它与其素因数分解中的最大指数模其卡迈克尔函数值同余。",
+      "statement": "是否存在奇正整数 $n$，使得 $a(n)>1$，并且\n\n$$\nn\\equiv a(n)\\pmod{\\lambda(n)}\\,?\n$$\n\nOrdowski 也给出了等价表述。是否存在奇正整数 $n$，使得 $a(n)>1$，且对每个整数 $b$ 都有 $b^n\\equiv b^{a(n)}\\pmod n$？\n\nAnsh Mishra 在后来补充的 OEIS 评论中报告答案为否，并引用他与 Aryan Senthilkumar 的合著论文。Lean 目标陈述原问所询问的存在性命题。",
+      "title": "Ordowski 关于最大素因子指数模卡迈克尔函数的提问"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-224839-8F47-OrdowskiMaxPrimeExponentCarmichaelCongruence",
+  "review_scope": {
+    "boundary_cases": "Zero fails oddness. One has maximum exponent zero. All squarefree positive integers fail the exponent bound.",
+    "correspondence": {
+      "conclusion": "The Lean proposition asserts existence and includes modular equality to the maximum prime-factor exponent as the final conjunct.",
+      "correspondence": "The Carmichael modulus tests the equivalent all-base formulation on units. At every prime power dividing the witness, bases divisible by its prime give zero at both exponents.",
+      "definitions": "A finite supremum gives the largest prime-factor multiplicity with empty value zero. The exponent of the residue unit group gives the Carmichael function.",
+      "hypotheses": "The witness is odd and has a prime divisor of multiplicity at least two. Positivity follows from natural-number oddness.",
+      "reviewer": "site-review-FZHxLK2CIXH0ZrZz2hO0-9E356K-LF1ForLHA1gtviQ",
+      "scope": "The target is the second question. The neighboring Euler totient question, base-two question, and Yanev recurrence have separate scopes.",
+      "source_statement": "The second question in Ordowski’s December 2, 2019 OEIS A051903 comment asks for the existence of an odd positive witness satisfying the maximum-exponent bound and the Carmichael congruence."
+    },
+    "dependencies": "The target takes prime factorization, group exponent, residue units, and natural modular equality from Mathlib.",
+    "domains": "The index is a positive integer in the source and an odd natural number in Lean. The alternative formulation tests every integer base.",
+    "nonvacuity": "Nine is odd with maximum exponent two. Its residue modulo six differs from that maximum, illustrating the remaining congruence test.",
+    "preparer": "site-publication-f7f1792188de59d944f86cfaa35b5943204f0197",
+    "reviewer": "site-review-FZHxLK2CIXH0ZrZz2hO0-9E356K-LF1ForLHA1gtviQ",
+    "source_sha256": "f054a44b6571cb087fcdf90246dc885c2891b9b74d846e386923f3555e1b6af9",
+    "target_digest": "fa66bfe40e4ffaf6fcbcf8d767aa7caf0b785c41b48145de0a4842b52f842e8a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas Ordowski"
+    ],
+    "locator": "OEIS A051903, COMMENTS (%C), the second numbered question in Thomas Ordowski’s comment of December 2, 2019.",
+    "path": "README.md",
+    "prior_credit": "Thomas Ordowski posed the question on December 2, 2019. Ansh Mishra reported the negative answer in an OEIS comment dated September 30, 2026 and cited his joint work with Aryan Senthilkumar.",
+    "revision": "f7f1792188de59d944f86cfaa35b5943204f0197",
+    "sha256": "f054a44b6571cb087fcdf90246dc885c2891b9b74d846e386923f3555e1b6af9"
+  },
+  "source_digest": "f054a44b6571cb087fcdf90246dc885c2891b9b74d846e386923f3555e1b6af9",
+  "sources": {
+    "README.md": {
+      "sha256": "f054a44b6571cb087fcdf90246dc885c2891b9b74d846e386923f3555e1b6af9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let a (n : ℕ) : ℕ := n.primeFactors.sup n.factorization\n  let carmichael (n : ℕ) : ℕ := Monoid.exponent (Units (ZMod n))\n  ∃ n : ℕ, Odd n ∧ 1 < a n ∧ Nat.ModEq (carmichael n) n (a n)\n",
+    "state": "preparing",
+    "target_digest": "fa66bfe40e4ffaf6fcbcf8d767aa7caf0b785c41b48145de0a4842b52f842e8a"
+  },
+  "target_id": "proposition"
+}

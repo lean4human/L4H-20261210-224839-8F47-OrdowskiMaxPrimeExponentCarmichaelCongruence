@@ -24,6 +24,30 @@
           "value": "此问考察含重复素因子的奇数能否与其素因数分解的最大指数模该数的单位群指数同余。形式化目标是 Ordowski 原问所询问的存在性命题。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero fails oddness. One has maximum exponent zero. All squarefree positive integers fail the exponent bound.",
+        "correspondence": {
+          "conclusion": "The Lean proposition asserts existence and includes modular equality to the maximum prime-factor exponent as the final conjunct.",
+          "correspondence": "The Carmichael modulus tests the equivalent all-base formulation on units. At every prime power dividing the witness, bases divisible by its prime give zero at both exponents.",
+          "definitions": "A finite supremum gives the largest prime-factor multiplicity with empty value zero. The exponent of the residue unit group gives the Carmichael function.",
+          "hypotheses": "The witness is odd and has a prime divisor of multiplicity at least two. Positivity follows from natural-number oddness.",
+          "reviewer": "site-review-FZHxLK2CIXH0ZrZz2hO0-9E356K-LF1ForLHA1gtviQ",
+          "scope": "The target is the second question. The neighboring Euler totient question, base-two question, and Yanev recurrence have separate scopes.",
+          "source_statement": "The second question in Ordowski’s December 2, 2019 OEIS A051903 comment asks for the existence of an odd positive witness satisfying the maximum-exponent bound and the Carmichael congruence."
+        },
+        "dependencies": "The target takes prime factorization, group exponent, residue units, and natural modular equality from Mathlib.",
+        "domains": "The index is a positive integer in the source and an odd natural number in Lean. The alternative formulation tests every integer base.",
+        "evidence": {
+          "audit_sha256": "f252b5e99ad701e4753780337b1a517b29701e3e34f594d283dbbca4950b3b7b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9982ea0b56643dbc9e1c15b2eebc75c153e0b8941de97d3e08c2fba0d038f902"
+        },
+        "nonvacuity": "Nine is odd with maximum exponent two. Its residue modulo six differs from that maximum, illustrating the remaining congruence test.",
+        "preparer": "site-publication-f7f1792188de59d944f86cfaa35b5943204f0197",
+        "reviewer": "site-review-FZHxLK2CIXH0ZrZz2hO0-9E356K-LF1ForLHA1gtviQ",
+        "source_sha256": "f054a44b6571cb087fcdf90246dc885c2891b9b74d846e386923f3555e1b6af9",
+        "target_digest": "fa66bfe40e4ffaf6fcbcf8d767aa7caf0b785c41b48145de0a4842b52f842e8a"
+      },
       "source": {
         "authors": [
           "Thomas Ordowski"
@@ -34,7 +58,7 @@
         "revision": "f7f1792188de59d944f86cfaa35b5943204f0197",
         "sha256": "f054a44b6571cb087fcdf90246dc885c2891b9b74d846e386923f3555e1b6af9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fa66bfe40e4ffaf6fcbcf8d767aa7caf0b785c41b48145de0a4842b52f842e8a"
     }
   }
